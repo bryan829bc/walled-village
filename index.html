@@ -16,7 +16,7 @@
 :root { --paper: #efe3c8; --card: #fffdf6; --ink: #2a2118; --muted: #6b5b45; --line: #dccba6; --green: #2f7d45; --gold: #e08a00; }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
 [hidden] { display: none !important; }
-html, body { margin: 0; height: 100%; background: var(--paper); color: var(--ink); overflow: hidden; overscroll-behavior: none; -webkit-user-select: none; user-select: none; touch-action: manipulation;
+html, body { margin: 0; height: 100%; background: var(--paper); color: var(--ink); overflow: hidden; overscroll-behavior: none; -webkit-user-select: none; user-select: none; touch-action: none;
   font-family: -apple-system, "PingFang HK", "PingFang TC", "Heiti TC", "Noto Sans TC", "WenQuanYi Zen Hei", system-ui, sans-serif; }
 #map { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; display: block; }
 button { font: inherit; color: var(--ink); background: #f6ecd4; border: 1.5px solid var(--line); border-radius: 14px; padding: 8px 14px; font-size: 17px; line-height: 1.15; min-height: 48px; min-width: 48px; cursor: pointer; }
@@ -26,7 +26,7 @@ button:disabled { opacity: .35; }
 button.primary { background: var(--green); border-color: #215c32; color: #fff; font-weight: 700; } button.primary small { color: #d5f0dc; }
 .en { color: var(--muted); font-size: .76em; font-weight: 400; }
 #top { position: fixed; z-index: 5; left: 0; right: 0; top: 0; padding: calc(8px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) 0 calc(12px + env(safe-area-inset-left)); display: flex; gap: 8px; align-items: flex-start; pointer-events: none; }
-#top > * { pointer-events: auto; }
+#btns button { pointer-events: auto; }
 #chips { flex: 1; display: flex; gap: 8px; min-width: 0; }
 .chip { flex: 1 1 0; max-width: 210px; min-width: 0; display: grid; grid-template-columns: 46px 1fr auto; align-items: center; column-gap: 4px; background: var(--card); border: 2.5px solid var(--line); border-radius: 18px; padding: 4px 11px 5px 5px; box-shadow: 0 3px 10px #4a36141f; transition: transform .25s, box-shadow .25s; }
 .chip canvas { width: 46px; height: 46px; grid-row: span 2; }
@@ -48,7 +48,8 @@ button.primary { background: var(--green); border-color: #215c32; color: #fff; f
 #fitBtn { position: fixed; z-index: 4; left: calc(14px + env(safe-area-inset-left)); bottom: calc(14px + env(safe-area-inset-bottom)); background: var(--card); box-shadow: 0 3px 10px #4a36141f; font-size: 16px; }
 #skipBtn { position: fixed; z-index: 6; left: 50%; transform: translateX(-50%); bottom: calc(18px + env(safe-area-inset-bottom)); font-size: 18px; padding: 12px 26px; box-shadow: 0 6px 20px #0004; }
 #toast { position: fixed; z-index: 30; left: 50%; top: calc(92px + env(safe-area-inset-top)); transform: translate(-50%, -14px); background: #2a2118ee; color: #fff; font-size: 19px; font-weight: 600; padding: 12px 20px; border-radius: 16px; opacity: 0; transition: .22s; pointer-events: none; max-width: 92vw; text-align: center; } #toast.show { opacity: 1; transform: translate(-50%, 0); } #toast .en { color: #e7d9bd; display: block; }
-dialog { border: 0; border-radius: 26px; background: var(--card); color: var(--ink); padding: 20px 22px; width: min(660px, 95vw); max-height: 94dvh; overflow: auto; box-shadow: 0 24px 70px #0007; } dialog::backdrop { background: #3b2c1499; }
+dialog { border: 0; border-radius: 26px; background: var(--card); color: var(--ink); padding: 20px 22px; width: min(660px, 95vw); max-height: 94dvh; overflow: auto; box-shadow: 0 24px 70px #0007; } dialog::backdrop { background: #3b2c1499; } dialog, dialog * { touch-action: pan-x pan-y; }
+#inset { position: fixed; visibility: hidden; pointer-events: none; width: 0; height: 0; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
 dialog h2 { margin: 0 0 6px; font-size: 27px; } dialog h2 small { font-size: 15px; color: var(--muted); font-weight: 400; } dialog h3 { margin: 18px 0 8px; font-size: 19px; } dialog h3 small { font-size: 13px; color: var(--muted); font-weight: 400; }
 .drow { display: flex; gap: 10px; margin-top: 16px; } .drow button { flex: 1 1 0; min-width: 0; min-height: 56px; font-size: 19px; padding-left: 4px; padding-right: 4px; white-space: nowrap; }
 .stick { position: sticky; bottom: -20px; background: linear-gradient(#fffdf600, var(--card) 22%); padding: 14px 0 20px; margin-bottom: -20px; }
@@ -68,7 +69,7 @@ dialog h2 { margin: 0 0 6px; font-size: 27px; } dialog h2 small { font-size: 15p
 .bar { display: grid; grid-template-columns: 84px 1fr 40px; gap: 8px; align-items: center; font-weight: 700; font-size: 16px; margin: 7px 0; } .bar .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .bar .tr { display: flex; gap: 2px; height: 30px; } .bar .tr span { border-radius: 5px; color: #fff; font-size: 14px; display: grid; place-items: center; overflow: hidden; min-width: 2px; } .bar .v { text-align: right; font-variant-numeric: tabular-nums; }
 .moves { display: grid; gap: 8px; } .mv { display: grid; grid-template-columns: 62px 1fr; gap: 10px; align-items: center; text-align: left; width: 100%; padding: 7px 10px; background: #fbf3df; } .mv canvas { width: 62px; height: 62px; border-radius: 8px; } .mv .tg { font-size: 13px; font-weight: 800; color: #fff; border-radius: 7px; padding: 1px 8px; margin-right: 6px; } .mv .good { background: #2f7d45; } .mv .bad { background: #b4491c; } .mv div { font-size: 16px; line-height: 1.38; font-weight: 500; } .mv b { font-weight: 800; }
 .note { font-size: 13.5px; color: var(--muted); margin: 6px 0 0; } #talk h3 { font-size: 19px !important; } #talk > div { font-size: 16.5px !important; line-height: 1.5 !important; }
-@media (orientation: portrait), (max-width: 820px) {
+@media (orientation: portrait), (max-width: 820px) and (min-height: 481px) {
   #dock { left: calc(10px + env(safe-area-inset-left)); right: calc(10px + env(safe-area-inset-right)); bottom: calc(10px + env(safe-area-inset-bottom)); width: auto; max-width: 720px; margin: 0 auto; grid-template-columns: 132px 1fr 180px; grid-template-areas: 'who who who' 'tile msg side'; } #fitBtn { bottom: calc(var(--dockH, 230px) + 22px + env(safe-area-inset-bottom)); }
 }
 @media (max-width: 1000px) {
@@ -83,6 +84,12 @@ dialog h2 { margin: 0 0 6px; font-size: 27px; } dialog h2 small { font-size: 15p
 }
 .chip .s { white-space: nowrap; } .chip .d { overflow: hidden; }
 @media (max-width: 560px) { .seat input.gnB { font-size: 16px; letter-spacing: -.2px; } .seat .seg button { padding: 4px 4px; font-size: 14px; } .seat { grid-template-columns: 34px minmax(0, 1fr) auto 24px; gap: 4px; } .seat canvas { width: 34px; height: 34px; } .seat .x { min-width: 24px; } #setup { max-width: none; } #hero .t small { font-size: 14px; } } /* a whole short name fits on a phone */
+@media (orientation: landscape) and (max-height: 480px) { /* a phone on its side: a narrow panel on the right, the map keeps the rest */
+  #top { padding-top: calc(5px + env(safe-area-inset-top)); } .chip, .many .chip { grid-template-columns: 30px 1fr auto; padding: 2px 8px 3px 3px; border-radius: 13px; } .chip canvas, .many .chip canvas { width: 30px; height: 30px; grid-row: span 2; } .chip .n, .many .chip .n { font-size: 13px; grid-column: 2; grid-row: 1; padding-left: 0; } .chip .s, .many .chip .s { font-size: 22px; grid-column: 3; grid-row: 1 / span 2; } .chip .d, .many .chip .d { grid-column: 2; grid-row: 2; gap: 1.5px; height: 9px; padding-left: 0; } .chip .d i, .many .chip .d i { width: 6px; height: 6px; }
+  #btns button { width: 44px; min-height: 44px; font-size: 17px; } #btns small { font-size: 10px; } #toast { top: calc(58px + env(safe-area-inset-top)); font-size: 16px; padding: 8px 14px; }
+  #dock { left: auto; width: 244px; margin: 0; right: calc(8px + env(safe-area-inset-right)); bottom: calc(8px + env(safe-area-inset-bottom)); grid-template-columns: 92px 1fr; grid-template-areas: 'who who' 'tile side' 'msg msg'; gap: 6px 8px; padding: 8px; border-radius: 18px; } #dock .who { font-size: 18px; } #dock .who canvas { width: 28px; height: 28px; } #dock .left { min-height: 34px; } #tile { width: 92px; height: 92px; } #turnBtn, #okBtn { min-height: 46px; font-size: 16px; padding: 3px 4px; } #dock .side { flex-direction: column; gap: 6px; } #msg { min-height: 38px; font-size: 14.5px; line-height: 1.25; }
+  #fitBtn { min-height: 40px; padding: 3px 10px; font-size: 14px; left: calc(8px + env(safe-area-inset-left)); bottom: calc(8px + env(safe-area-inset-bottom)); }
+}
 </style>
 </head>
 <body>
@@ -96,7 +103,7 @@ dialog h2 { margin: 0 0 6px; font-size: 27px; } dialog h2 small { font-size: 15p
   <div class="side"><button id="turnBtn">↻ 轉磚<small>Turn</small></button><button id="okBtn" class="primary">✓ 落實<small>Done</small></button></div>
 </div>
 <button id="skipBtn" class="primary" hidden>⏩ 快轉計分<small>Skip</small></button>
-<div id="toast"></div>
+<div id="toast"></div><div id="inset"></div>
 
 <dialog id="setup">
   <div id="hero"><canvas id="heroC" width="1320" height="352"></canvas><div class="t">圍村拼拼樂<small>Walled Village · 2 至 5 人鋪磚，派唐狗爭地盤</small></div></div>
@@ -506,14 +513,15 @@ window.VD_LINES = [{"id": "rule1", "yue": "歡迎嚟到圍村拼拼樂！每次�
     return k;
   }
   // the area of one feature on a tile, as a see-through shape in one colour (for lighting it up)
-  const masks = {};
+  // the light over a place: kept for reuse, but only the newest ones, and the memory is given back at once (an iPad has little of it for pictures)
+  const masks = new Map(), MAX = 200, drop = k => { k.width = k.height = 0; }, free = () => { masks.forEach(drop); masks.clear(); };
   function mask(t, r, seg, color, S) {
-    const id = [t, r, seg, color, S].join(); if (masks[id]) return masks[id]; const s = T[t].segs[seg], k = canvas(S), c = k.getContext('2d'); c.fillStyle = c.strokeStyle = color;
+    const id = [t, r, seg, color, S].join(); if (masks.has(id)) { const k = masks.get(id); masks.delete(id); masks.set(id, k); return k; } const s = T[t].segs[seg], k = canvas(S), c = k.getContext('2d'); c.fillStyle = c.strokeStyle = color;
     if (s.k === 'c') { c.scale(S, S); c.fill(areaPath(G.village(t, s).area.map(p => G.turn(p, r)))); }
     else if (s.k === 'r') { c.scale(S, S); c.lineWidth = 0.15; c.beginPath(); pathOf(c, G.turnC(G.road(t, s), r)); c.stroke(); }
     else if (s.k === 'm') { c.scale(S, S); c.beginPath(); c.roundRect(0.03, 0.03, 0.94, 0.94, 0.08); c.fill(); }
-    else { const n = G.N, q = canvas(n), x = q.getContext('2d'), im = x.createImageData(n, n); x.fillStyle = color; x.fillRect(0, 0, 1, 1); const p = x.getImageData(0, 0, 1, 1).data; for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) if (G.segAt(t, r, (i + 0.5) / n, (j + 0.5) / n) === seg) { const o = (j * n + i) * 4; im.data[o] = p[0]; im.data[o + 1] = p[1]; im.data[o + 2] = p[2]; im.data[o + 3] = 255; } x.putImageData(im, 0, 0); c.imageSmoothingQuality = 'high'; c.drawImage(q, 0, 0, n, n, 0, 0, S, S); }
-    return masks[id] = k;
+    else { const n = G.N, q = canvas(n), x = q.getContext('2d'), im = x.createImageData(n, n); x.fillStyle = color; x.fillRect(0, 0, 1, 1); const p = x.getImageData(0, 0, 1, 1).data; for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) if (G.segAt(t, r, (i + 0.5) / n, (j + 0.5) / n) === seg) { const o = (j * n + i) * 4; im.data[o] = p[0]; im.data[o + 1] = p[1]; im.data[o + 2] = p[2]; im.data[o + 3] = 255; } x.putImageData(im, 0, 0); c.imageSmoothingQuality = 'high'; c.drawImage(q, 0, 0, n, n, 0, 0, S, S); q.width = q.height = 0; }
+    masks.set(id, k); if (masks.size > MAX) { const [o, v] = masks.entries().next().value; masks.delete(o); drop(v); } return k;
   }
 
   // ---------- the village dogs ----------
@@ -575,7 +583,7 @@ window.VD_LINES = [{"id": "rule1", "yue": "歡迎嚟到圍村拼拼樂！每次�
     }
     return dogs[id] = k;
   }
-  root.VA = { COLORS, tile, mask, dog, canvas, noise, rng, lantern, temple, house };
+  root.VA = { COLORS, tile, mask, free, dog, canvas, noise, rng, lantern, temple, house };
 })(window);
 // After the game: what happened, worked out from the record only. Facts are facts; "could have been better" is the computer's estimate.
 (function (root) {
@@ -1041,7 +1049,7 @@ function gameRecord(S, gl) {
   function hush() { vq = []; talking = false; gen++; try { audio.pause(); } catch (e) {} if (window.speechSynthesis) try { speechSynthesis.cancel(); } catch (e) {} }
   function next() { const it = vq.shift(), g = ++gen; if (!it) { talking = false; return; } talking = true; if (it.id && clips[it.l] && clips[it.l].has(it.id)) { audio._it = it; audio._g = g; audio.src = `voice/${it.l}/${it.id}.mp3`; const p = audio.play(); if (p && p.catch) p.catch(e => { if (g === gen && !(e && e.name === 'AbortError')) device(it, g); }); } else device(it, g); }
   function device(it, g) { if (g !== gen) return; const tx = it.t ? it.t[it.l] : LINES[it.id][it.l === 'yue' ? 0 : 1]; if (!window.speechSynthesis) { setTimeout(() => { if (g === gen) next(); }, 30); return; } const u = new SpeechSynthesisUtterance(tx); u.lang = it.l === 'yue' ? 'zh-HK' : 'en-GB'; const vs = speechSynthesis.getVoices().filter(v => v.lang.replace('_', '-').startsWith(u.lang)); vs.sort((a, b) => (/premium|enhanced/i.test(b.name) ? 1 : 0) - (/premium|enhanced/i.test(a.name) ? 1 : 0)); if (vs.length) u.voice = vs[0]; let done = false; const end = () => { if (done) return; done = true; if (g === gen) next(); }; u.onend = u.onerror = end; setTimeout(end, 1500 + tx.length * (it.l === 'yue' ? 420 : 120)); speechSynthesis.speak(u); }
-  const voiceDone = async max => { const t = Date.now(); while (talking && Date.now() - t < max * FAST()) await new Promise(r => setTimeout(r, 60)); };
+  const voiceDone = async max => { const t = Date.now(); while (talking && !hurry && Date.now() - t < max * FAST()) await new Promise(r => setTimeout(r, 60)); };
   const typed = p => human(p) ? S.players[p].name : '';
   const NAMED = {
     turn: [['{n}，到你喇。', "{n}, you're up."], ['輪到{n}放磚喇。', 'Over to you, {n}.'], ['{n}，塊磚等緊你。', '{n}, your tile is waiting.'], ['喂{n}，狗仔等到瞓着喇。', '{n}, the dogs are falling asleep.']],
@@ -1057,38 +1065,39 @@ function gameRecord(S, gl) {
   document.addEventListener('pointerdown', () => idle(), true); document.addEventListener('visibilitychange', () => { if (!document.hidden) idle(); });
 
   // ---------- the map ----------
-  const cv = $('#map'), cx = cv.getContext('2d'), cam = { x: 0.5, y: 0.5, z: 150 }; let W = 0, H = 0, dpr = 1, goal = null, dirty = true, anim = [], glow = [], pops = [], flying = null, leaving = [], lastTi = -1, showLast = null;
+  const cv = $('#map'), cx = cv.getContext('2d'), cam = { x: 0.5, y: 0.5, z: 150 }; let W = 0, H = 0, dpr = 1, goal = null, dirty = true, anim = [], glow = [], pops = [], flying = null, leaving = [], lastTi = -1, showLast = null, ins = { l: 0, r: 0, b: 0 };
   const TEX = 384, tex = {}, texOf = ti => { const t = S.tiles[ti], k = ti + ':' + t.t + t.r; if (!tex[k]) { for (const o in tex) if (o.startsWith(ti + ':')) { drop(tex[o]); delete tex[o]; } tex[k] = VA.tile(TEX, t.t, t.r, t.x, t.y, t.no); } return tex[k]; };
   let ghostTex = null, paper = null; const drop = k => { if (k) k.width = k.height = 0; }; // give the picture's memory back at once (Safari keeps it otherwise)
   function makePaper() { // map paper with faint height lines; repeats without a seam
     const n = 560, k = VA.canvas(n), c = k.getContext('2d'), im = c.createImageData(n, n), q = Math.PI * 2 / n; for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const h = Math.sin(i * q + 1.3 * Math.sin(j * q)) + Math.sin(j * q * 2 + 1.1 * Math.sin(i * q + 1)) * 0.5 + Math.cos((i + j) * q + 2) * 0.7, f = h * 2.2, e = Math.abs(f - Math.round(f)), l = Math.max(0, 1 - e / 0.045) * 0.3, o = (j * n + i) * 4, g = (Math.random() - 0.5) * 5; im.data[o] = 239 - l * 44 + g; im.data[o + 1] = 227 - l * 48 + g; im.data[o + 2] = 200 - l * 58 + g; im.data[o + 3] = 255; } c.putImageData(im, 0, 0); return k;
   }
-  function size() { dpr = Math.min(2, window.devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); document.documentElement.style.setProperty('--dockH', $('#dock').offsetHeight + 'px'); document.documentElement.style.setProperty('--chipH', $('#chips').offsetHeight + 'px'); dirty = true; }
-  const wide = () => W > H && W > 820;
-  function room() { const t = $('#top').offsetHeight + 10, d = $('#dock'), show = !d.hidden; return wide() ? { l: 14, t, r: W - (show ? 334 : 14), b: H - 14 } : { l: 8, t, r: W - 8, b: H - (show ? d.offsetHeight + 22 : 20) }; }
-  
+  function size() { dpr = Math.min(2, window.devicePixelRatio || 1); const b = cv.getBoundingClientRect(), i = getComputedStyle($('#inset')); W = Math.round(b.width) || innerWidth; H = Math.round(b.height) || innerHeight; ins = { l: parseFloat(i.paddingLeft) || 0, r: parseFloat(i.paddingRight) || 0, b: parseFloat(i.paddingBottom) || 0 }; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); document.documentElement.style.setProperty('--dockH', $('#dock').offsetHeight + 'px'); document.documentElement.style.setProperty('--chipH', $('#chips').offsetHeight + 'px'); dirty = true; }
+  const wide = () => W > H;
+  function room() { const t = $('#top').offsetHeight + 10, d = $('#dock'), show = !d.hidden; return wide() ? { l: 14 + ins.l, t, r: W - ins.r - (show ? d.offsetWidth + 28 : 14), b: H - 14 - ins.b } : { l: 8, t, r: W - 8, b: H - (show ? d.offsetHeight + 22 : 20) }; }
   function view(b, max) { const r = room(), z = Math.min(max || 190, (r.r - r.l) / (b[2] - b[0]), (r.b - r.t) / (b[3] - b[1])); return { z, x: (b[0] + b[2]) / 2 - ((r.l + r.r) / 2 - W / 2) / z, y: (b[1] + b[3]) / 2 - ((r.t + r.b) / 2 - H / 2) / z }; }
   // the largest view that shows every tile and every open place without hiding one behind the panel or the players
   function best(max) {
     const B = [].concat(S.tiles, cells).map(t => [t.x, t.y]), x0 = Math.min(...B.map(b => b[0])) - 0.06, y0 = Math.min(...B.map(b => b[1])) - 0.06, x1 = Math.max(...B.map(b => b[0])) + 1.06, y1 = Math.max(...B.map(b => b[1])) + 1.06, sure = view([x0, y0, x1, y1], max); if ($('#dock').hidden) return sure;
-    const t = $('#top').offsetHeight + 8, d = $('#dock').getBoundingClientRect(), f = $('#fitBtn').getBoundingClientRect(), top = Math.min(max, (W - 20) / (x1 - x0), (H - 10 - t) / (y1 - y0)), hit = (r, a, b, z) => a < r.right + 8 && a + z > r.left - 8 && b < r.bottom + 8 && b + z > r.top - 8;
-    for (let z = top; z > sure.z * 0.6; z *= 0.97) { const w = (x1 - x0) * z, h = (y1 - y0) * z, fx = W - 20 - w, fy = H - 10 - t - h; for (const u of [0.5, 0.25, 0, 0.75]) for (const v of [0.5, 0, 0.25, 1]) { const ox = 10 + fx * u - x0 * z, oy = t + fy * v - y0 * z; if (!B.some(b => hit(d, ox + b[0] * z, oy + b[1] * z, z) || hit(f, ox + b[0] * z, oy + b[1] * z, z))) return { z, x: (W / 2 - ox) / z, y: (H / 2 - oy) / z }; } }
-    return sure;
+    const t = $('#top').offsetHeight + 8, d = $('#dock').getBoundingClientRect(), f = $('#fitBtn').getBoundingClientRect(), L = 10 + ins.l, wd = W - 20 - ins.l - ins.r, ht = H - 10 - ins.b - t, top = Math.min(max, wd / (x1 - x0), ht / (y1 - y0)), m = 9, hit = (r, a, b, z) => a < r.right + m && a + z > r.left - m && b < r.bottom + m && b + z > r.top - m;
+    for (let z = top, n = 0; n < 160 && z > 8 && z > sure.z * 0.6; n++, z *= 0.97) { const w = (x1 - x0) * z, h = (y1 - y0) * z, fx = wd - w, fy = ht - h; for (const u of [0.5, 0.25, 0, 0.75]) for (const v of [0.5, 0, 0.25, 1]) { const ox = L + fx * u - x0 * z, oy = t + fy * v - y0 * z; if (!B.some(b => hit(d, ox + b[0] * z, oy + b[1] * z, z) || hit(f, ox + b[0] * z, oy + b[1] * z, z))) return { z, x: (W / 2 - ox) / z, y: (H / 2 - oy) / z }; } }
+    return sure.z > 8 ? sure : { z: 19, x: (x0 + x1) / 2, y: (y0 + y1) / 2 };
   }
-  const fit = now => { if (!S) return; goal = best(W < 560 ? 130 : 180); goal.z = Math.max(26, goal.z); // on a very small phone: big enough to tap, drag to see the rest
+  const fit = (now, fast) => { if (!S) return; goal = best(W < 560 ? 130 : 180); goal.fast = fast && performance.now(); goal.z = Math.max(17, goal.z); // on a very small phone: big enough to tap, drag to see the rest
     if (now) { Object.assign(cam, goal); goal = null; } dirty = true; };
   function focus(tiles, pad, final) { if (final && cam.z > 40) return; let a = 1e9, b = 1e9, c = -1e9, d = -1e9; tiles.forEach(i => { const t = S.tiles[i]; a = Math.min(a, t.x); b = Math.min(b, t.y); c = Math.max(c, t.x + 1); d = Math.max(d, t.y + 1); }); const r = room(), A = toS(a, b), B = toS(c, d); if (A[0] >= r.l - 4 && A[1] >= r.t - 4 && B[0] <= r.r + 4 && B[1] <= r.b + 4 && cam.z > 62) return; goal = view([a - pad, b - pad, c + pad, d + pad], Math.max(110, Math.min(cam.z, 190))); dirty = true; }
-  const toS = (x, y) => [(x - cam.x) * cam.z + W / 2, (y - cam.y) * cam.z + H / 2], toW = (x, y) => [(x - W / 2) / cam.z + cam.x, (y - H / 2) / cam.z + cam.y];
+  const toS = (x, y, c) => { c = c || cam; return [(x - c.x) * c.z + W / 2, (y - c.y) * c.z + H / 2]; }, toW = (x, y, c) => { c = c || cam; return [(x - W / 2) / c.z + c.x, (y - H / 2) / c.z + c.y]; };
   const ease = t => t < 0 ? 0 : t > 1 ? 1 : 1 - Math.pow(1 - t, 3), back = t => t < 0 ? 0 : t > 1 ? 1 : 1 + 2.2 * Math.pow(t - 1, 3) + 1.2 * Math.pow(t - 1, 2);
   let cells = [], now0 = performance.now();
   const dogAt = d => { const t = S.tiles[d.ti], p = VG.spot(t.t, t.r, d.seg); return [t.x + p[0], t.y + p[1]]; };
   const dogH = k => Math.max(k === 'f' ? 0.36 : 0.35, 31 / cam.z); // never too small to recognise, however far out the map is
   function drawDog(p, k, x, y, s, o) { const z = s * cam.z, im = VA.dog(p, k, 192); cx.globalAlpha = o == null ? 1 : o; const q = toS(x, y); cx.drawImage(im, q[0] - z / 2, q[1] - z * 0.62, z, z); cx.globalAlpha = 1; }
   function litFeature(Z, g, color, a) { for (let ti = 0; ti < Z.tiles.length; ti++) { const t = Z.tiles[ti]; T[t.t].segs.forEach((s, i) => { if (VD.find(Z, VD.gid(ti, i)) !== g) return; const q = toS(t.x, t.y); cx.globalAlpha = a; cx.drawImage(VA.mask(t.t, t.r, i, color, 192), q[0], q[1], cam.z, cam.z); }); } cx.globalAlpha = 1; }
+  const settling = () => !!(goal && goal.fast && performance.now() - goal.fast < 700); // the map is gliding to this turn's view: nothing to tap is shown until it stands still, so nothing moves away under a finger
   let ghostS = null; // the game with the tile put down but not confirmed
-  function render(tm) {
-    requestAnimationFrame(render); const dt = Math.min(60, tm - now0); now0 = tm;
-    if (goal) { const k = 1 - Math.pow(window.VD_FAST ? 0 : 0.0016, dt / 420); cam.x += (goal.x - cam.x) * k; cam.y += (goal.y - cam.y) * k; cam.z *= Math.pow(goal.z / cam.z, k); if (Math.abs(goal.z - cam.z) < 0.3 && Math.hypot(goal.x - cam.x, goal.y - cam.y) * cam.z < 0.6) { Object.assign(cam, goal); goal = null; } dirty = true; }
+  let broke = 0; function render(tm) { requestAnimationFrame(render); try { draw(tm); } catch (e) { dirty = true; if (broke++ < 20) { console.warn(e); for (const k in tex) { drop(tex[k]); delete tex[k]; } VA.free(); } flying = null; if (broke > 3) { glow = []; pops = []; leaving = []; } } }
+  function draw(tm) {
+    const dt = Math.min(60, tm - now0); now0 = tm;
+    if (goal) { const k = 1 - Math.pow(window.VD_FAST ? 0 : 0.0016, dt / (goal.fast ? 190 : 420)); cam.x += (goal.x - cam.x) * k; cam.y += (goal.y - cam.y) * k; cam.z *= Math.pow(goal.z / cam.z, k); if (Math.abs(goal.z - cam.z) < 0.3 && Math.hypot(goal.x - cam.x, goal.y - cam.y) * cam.z < 0.6) { Object.assign(cam, goal); goal = null; } dirty = true; }
     if (inertia) { cam.x -= inertia[0] * dt / cam.z; cam.y -= inertia[1] * dt / cam.z; const f = Math.pow(0.994, dt); inertia = [inertia[0] * f, inertia[1] * f]; if (Math.hypot(...inertia) < 0.02) inertia = null; dirty = true; }
     const live = cells.length || ghost || glow.length || pops.length || flying || leaving.length; if (!dirty && !live) return; dirty = false;
     cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = 'high'; if (!paper) paper = makePaper();
@@ -1099,7 +1108,7 @@ function gameRecord(S, gl) {
     const t0 = performance.now(); // after reopening a game the tiles are painted a few a frame, so nothing freezes
     S.tiles.forEach((t, i) => { const q = toS(t.x, t.y); if (q[0] > W || q[1] > H || q[0] + z < 0 || q[1] + z < 0 || (flying && flying.ti === i)) return; if (!tex[i + ':' + t.t + t.r] && performance.now() - t0 > 24) { cx.fillStyle = '#86b958'; cx.fillRect(q[0], q[1], z, z); dirty = true; return; } cx.drawImage(texOf(i), q[0], q[1], z + 0.6, z + 0.6); });
     // where the tile can go
-    cells.forEach(c => { if (ghost && ghost.x === c.x && ghost.y === c.y) return; const q = toS(c.x, c.y), m = z * 0.06; cx.beginPath(); cx.roundRect(q[0] + m, q[1] + m, z - 2 * m, z - 2 * m, z * 0.11); cx.fillStyle = `rgba(255,196,40,${ghost ? 0.16 : 0.30 + 0.2 * pulse})`; cx.fill(); cx.lineWidth = Math.max(2.5, z * 0.03); cx.strokeStyle = ghost ? 'rgba(200,110,0,.55)' : '#d96f00'; cx.setLineDash([z * 0.1, z * 0.07]); cx.lineDashOffset = -tm / 60; cx.stroke(); cx.setLineDash([]); if (!ghost) { cx.fillStyle = '#b85a00'; cx.font = `800 ${z * 0.3}px system-ui`; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText('＋', q[0] + z / 2, q[1] + z / 2); } });
+    if (!settling()) cells.forEach(c => { if (ghost && ghost.x === c.x && ghost.y === c.y) return; const q = toS(c.x, c.y), m = z * 0.06; cx.beginPath(); cx.roundRect(q[0] + m, q[1] + m, z - 2 * m, z - 2 * m, z * 0.11); cx.fillStyle = `rgba(255,196,40,${ghost ? 0.16 : 0.30 + 0.2 * pulse})`; cx.fill(); cx.lineWidth = Math.max(2.5, z * 0.03); cx.strokeStyle = ghost ? 'rgba(200,110,0,.55)' : '#d96f00'; cx.setLineDash([z * 0.1, z * 0.07]); cx.lineDashOffset = -tm / 60; cx.stroke(); cx.setLineDash([]); if (!ghost) { cx.fillStyle = '#b85a00'; cx.font = `800 ${z * 0.3}px system-ui`; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText('＋', q[0] + z / 2, q[1] + z / 2); } });
     if (ghost) { const q = toS(ghost.x, ghost.y), lift = z * 0.03 * (1 - ease((tm - ghost.at) / 180)); cx.fillStyle = 'rgba(40,28,8,.35)'; cx.fillRect(q[0] + 3, q[1] + 5, z + 2, z + 2); cx.drawImage(ghostTex, q[0] - lift, q[1] - lift, z + 2 * lift, z + 2 * lift); }
     glow.forEach(g => { const t = (tm - g.at) / g.ms; litFeature(S, g.g, g.color, (t < 0.15 ? t / 0.15 : t > 0.85 ? Math.max(0, (1 - t) / 0.15) : 1) * (0.42 + 0.2 * pulse)); (g.also || []).forEach(v => litFeature(S, v, '#ffd23c', 0.4 + 0.25 * pulse)); });
     if (ghost && seg >= 0) litFeature(ghostS, VD.find(ghostS, VD.gid(ghostS.tiles.length - 1, seg)), '#fff27a', 0.32 + 0.16 * pulse);
@@ -1107,29 +1116,57 @@ function gameRecord(S, gl) {
     else if (lastTi > 0 && S.tiles[lastTi] && !(flying && flying.ti === lastTi)) { const t = S.tiles[lastTi], q = toS(t.x, t.y); cx.lineWidth = Math.max(2.5, z * 0.028); cx.strokeStyle = COL[t.p].c; cx.strokeRect(q[0] + 1, q[1] + 1, z - 2, z - 2); }
     if (showLast != null && S.tiles[showLast]) { const t = S.tiles[showLast], q = toS(t.x, t.y); cx.lineWidth = z * 0.05; cx.strokeStyle = `rgba(255,210,40,${0.6 + 0.4 * pulse})`; cx.strokeRect(q[0], q[1], z, z); }
     S.dogs.map((d, i) => i).filter(i => S.dogs[i].on || leaving.some(l => l.d === i)).sort((a, b) => dogAt(S.dogs[a])[1] - dogAt(S.dogs[b])[1]).forEach(i => { const d = S.dogs[i], p = dogAt(d), l = leaving.find(v => v.d === i), fr = d.born ? back((tm - d.born) / 320) : 1; if (l) { const t = (tm - l.at) / 700; if (t < 1) drawDog(d.p, d.k, p[0], p[1] - ease(t) * 0.55, dogH(d.k) * (1 + 0.25 * t), 1 - t * t); return; } drawDog(d.p, d.k, p[0], p[1] + (1 - fr) * -0.4, dogH(d.k) * (0.5 + 0.5 * fr)); }); leaving = leaving.filter(l => tm - l.at < 700);
-    if (ghost) opts.forEach(s => { const p = VG.spot(ghost.t, ghost.r, s), k = T[ghost.t].segs[s].k, w = [ghost.x + p[0], ghost.y + p[1]], q = toS(...w); if (s === seg) { drawDog(S.turn, k, w[0], w[1], dogH(k) * 1.06); return; } const r = Math.max(13, Math.min(26, z * 0.115)) * (1 + 0.06 * pulse); cx.beginPath(); cx.arc(q[0], q[1], r, 0, 7); cx.fillStyle = 'rgba(255,255,255,.90)'; cx.fill(); cx.lineWidth = 3; cx.strokeStyle = P.ink; cx.setLineDash([6, 4]); cx.lineDashOffset = -tm / 50; cx.stroke(); cx.setLineDash([]); cx.globalAlpha = 0.85; cx.drawImage(VA.dog(S.turn, k, 192), q[0] - r * 0.95, q[1] - r * 1.0, r * 1.9, r * 1.9); cx.globalAlpha = 1; });
+    if (ghost && !settling()) opts.slice().sort((a, b) => (b === seg) - (a === seg)).forEach(s => { const p = VG.spot(ghost.t, ghost.r, s), k = T[ghost.t].segs[s].k, w = [ghost.x + p[0], ghost.y + p[1]], q = toS(...w); if (s === seg) { drawDog(S.turn, k, w[0], w[1], dogH(k) * 1.06); return; } const r = Math.max(13, Math.min(26, z * 0.115)) * (1 + 0.06 * pulse); cx.beginPath(); cx.arc(q[0], q[1], r, 0, 7); cx.fillStyle = 'rgba(255,255,255,.90)'; cx.fill(); cx.lineWidth = 3; cx.strokeStyle = P.ink; cx.setLineDash([6, 4]); cx.lineDashOffset = -tm / 50; cx.stroke(); cx.setLineDash([]); cx.globalAlpha = 0.85; cx.drawImage(VA.dog(S.turn, k, 192), q[0] - r * 0.95, q[1] - r * 1.0, r * 1.9, r * 1.9); cx.globalAlpha = 1; });
     if (flying) { const t = ease((tm - flying.at) / flying.ms), q = toS(flying.x, flying.y), x = flying.from[0] + (q[0] - flying.from[0]) * t, y = flying.from[1] + (q[1] - flying.from[1]) * t - Math.sin(t * Math.PI) * 40, s = flying.from[2] + (z - flying.from[2]) * t; cx.fillStyle = `rgba(40,28,8,.3)`; cx.fillRect(x + 8 * (1 - t) + 3, y + 14 * (1 - t) + 4, s, s); cx.drawImage(texOf(flying.ti), x, y, s, s); if (t >= 1) { flying = null; fx('tile'); dirty = true; } }
     pops.forEach(p => { const t = (tm - p.at) / p.ms; if (t < 0) { p.on = false; return; } if (!p.on) { p.on = true; fx(p.big ? 'score' : 'pt'); } const q = toS(p.x, p.y), u = p.big ? 1 : ease(Math.min(1, t * 3)), a = t > 0.75 ? (1 - t) / 0.25 : 1, s = p.big ? Math.max(38, Math.min(64, z * 0.42)) * back(Math.min(1, t * 3.5)) : Math.max(19, Math.min(34, z * 0.22)) * u; cx.globalAlpha = Math.max(0, a); cx.font = `900 ${s}px system-ui, sans-serif`; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.lineJoin = 'round'; cx.lineWidth = s * 0.24; cx.strokeStyle = '#fff'; const y = q[1] - ease(t) * (p.big ? 16 : 10); cx.strokeText(p.tx, q[0], y); cx.fillStyle = p.color; cx.fillText(p.tx, q[0], y); cx.globalAlpha = 1; }); pops = pops.filter(p => tm < p.at + p.ms); glow = glow.filter(g => tm < g.at + g.ms); if (!pops.length && !glow.length) dirty = true;
   }
 
   // ---------- touching the map: one finger moves, two fingers zoom, a tap chooses ----------
-  const pts = new Map(); let moved = false, inertia = null, last = null, pin = null;
-  cv.addEventListener('pointerdown', e => { cv.setPointerCapture && cv.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); inertia = null; if (pts.size === 1) { moved = false; last = { x: e.clientX, y: e.clientY, t: e.timeStamp, sx: e.clientX, sy: e.clientY, vx: 0, vy: 0 }; } else { moved = true; goal = null; pin = pinch(); } });
-  const pinch = () => { const [a, b] = [...pts.values()]; return { d: Math.hypot(a[0] - b[0], a[1] - b[1]), x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2 }; };
-  const zoomAt = (x, y, f) => { const w = toW(x, y); cam.z = Math.max(30, Math.min(360, cam.z * f)); cam.x = w[0] - (x - W / 2) / cam.z; cam.y = w[1] - (y - H / 2) / cam.z; dirty = true; };
-  cv.addEventListener('pointermove', e => { if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, [e.clientX, e.clientY]); if (pts.size > 1) { const q = pinch(); cam.x -= (q.x - pin.x) / cam.z; cam.y -= (q.y - pin.y) / cam.z; zoomAt(q.x, q.y, q.d / (pin.d || 1)); pin = q; return; } if (!moved && Math.hypot(e.clientX - last.sx, e.clientY - last.sy) < 9) return; if (!moved) { moved = true; goal = null; last.x = e.clientX; last.y = e.clientY; } const dx = e.clientX - last.x, dy = e.clientY - last.y, dt = Math.max(1, e.timeStamp - last.t); cam.x -= dx / cam.z; cam.y -= dy / cam.z; last.vx = last.vx * 0.6 + dx / dt * 0.4; last.vy = last.vy * 0.6 + dy / dt * 0.4; last.x = e.clientX; last.y = e.clientY; last.t = e.timeStamp; dirty = true; });
-  const up = e => { if (!pts.has(e.pointerId)) return; pts.delete(e.pointerId); if (pts.size) { const [a] = pts.values(); last = { x: a[0], y: a[1], t: e.timeStamp, sx: a[0], sy: a[1], vx: 0, vy: 0 }; return; } if (e.type === 'pointercancel') return; if (!moved) tap(e.clientX, e.clientY); else if (e.timeStamp - last.t < 60 && Math.hypot(last.vx, last.vy) > 0.15) inertia = [last.vx, last.vy]; }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  // Every finger is judged on its own. A finger that stays put is a tap when it lifts, even if it rolled a little or another hand is resting on the glass.
+  const pts = new Map(), SLOP = 14, QUICK = 24; let inertia = null, pin = null, vel = [0, 0];
+  const at = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * (W / (r.width || W)), (e.clientY - r.top) * (H / (r.height || H))]; };
+  const working = () => [...pts.values()].filter(f => !f.rest), forget = () => { pts.clear(); pin = null; };
+  cv.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse' && e.button > 0) return; if (e.isPrimary !== false) forget(); // the first finger on the glass: any older one is gone, whether we were told or not
+    try { cv.setPointerCapture(e.pointerId); } catch (x) {} inertia = null; const [x, y] = at(e), t = performance.now();
+    pts.forEach(f => { if (!f.used && t - f.t0 > 450) f.rest = true; }); pts.set(e.pointerId, { x, y, sx: x, sy: y, t0: t, t, far: 0, used: false, rest: false, cam: { x: cam.x, y: cam.y, z: cam.z } }); pin = null; vel = [0, 0];
+  });
+  const pinch = ([a, b]) => ({ d: Math.hypot(a.x - b.x, a.y - b.y), x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
+  const zoomAt = (x, y, f) => { const w = toW(x, y); cam.z = Math.max(16, Math.min(360, cam.z * f)); cam.x = w[0] - (x - W / 2) / cam.z; cam.y = w[1] - (y - H / 2) / cam.z; dirty = true; };
+  cv.addEventListener('pointermove', e => {
+    const f = pts.get(e.pointerId); if (!f) return; const [x, y] = at(e), px = f.x, py = f.y, t = performance.now(), dt = Math.max(1, t - f.t); f.x = x; f.y = y; f.t = t; f.far = Math.max(f.far, Math.hypot(x - f.sx, y - f.sy)); if (f.rest) { if (f.far < 40) return; f.rest = false; pin = null; }
+    const A = working(); if (A.length > 1) { const two = A.slice(0, 2); if (!two.includes(f)) return; if (!pin) { if (f.far < 10) return; pin = pinch(two); two.forEach(g => g.used = true); goal = null; return; } const q = pinch(two); cam.x -= (q.x - pin.x) / cam.z; cam.y -= (q.y - pin.y) / cam.z; zoomAt(q.x, q.y, q.d / (pin.d || 1)); pin = q; return; }
+    if (!f.used) { if (f.far < SLOP) return; f.used = true; f.pan = true; goal = null; return; }
+    cam.x -= (x - px) / cam.z; cam.y -= (y - py) / cam.z; vel = [vel[0] * 0.6 + (x - px) / dt * 0.4, vel[1] * 0.6 + (y - py) / dt * 0.4]; dirty = true;
+  });
+  cv.addEventListener('pointerup', e => {
+    const f = pts.get(e.pointerId); if (!f) return; pts.delete(e.pointerId); pin = null; const [x, y] = at(e), t = performance.now(); f.far = Math.max(f.far, Math.hypot(x - f.sx, y - f.sy));
+    if (!f.used ? f.far < QUICK : f.pan && f.far < QUICK && t - f.t0 < 260) { if (f.used) Object.assign(cam, f.cam); tap(f.sx, f.sy, f.cam); return; } // the place the finger first touched is the place it meant
+    if (!pts.size && f.pan && t - f.t < 60 && Math.hypot(vel[0], vel[1]) > 0.15) inertia = vel;
+  });
+  cv.addEventListener('pointercancel', e => { pts.delete(e.pointerId); pin = null; });
+  ['touchend', 'touchcancel'].forEach(k => addEventListener(k, e => { if (e.touches.length || !pts.size) return; const old = [...pts]; setTimeout(() => old.forEach(([id, f]) => { if (pts.get(id) === f) { pts.delete(id); pin = null; } }), 60); }, { passive: true, capture: true }));
+  ['blur', 'pagehide', 'pageshow'].forEach(k => addEventListener(k, forget)); document.addEventListener('visibilitychange', forget);
   cv.addEventListener('wheel', e => { e.preventDefault(); goal = null; if (e.ctrlKey || Math.abs(e.deltaY) > 40) zoomAt(e.clientX, e.clientY, Math.exp(-e.deltaY * 0.002)); else { cam.x += e.deltaX / cam.z; cam.y += e.deltaY / cam.z; dirty = true; } }, { passive: false }); document.addEventListener('gesturestart', e => e.preventDefault());
 
   const myTurn = () => S && !S.over && !busy && S.cur >= 0 && human(S.turn) && !S.demo;
-  function tap(x, y) {
-    if (S && S.over && !busy) { showLast = null; dirty = true; return; } if (!myTurn()) return; const w = toW(x, y);
-    if (ghost) { let best = null, bd = Math.max(26, Math.min(40, cam.z * 0.17)); opts.forEach(s => { const p = VG.spot(ghost.t, ghost.r, s), q = toS(ghost.x + p[0], ghost.y + p[1]), d = Math.hypot(q[0] - x, q[1] - y); if (d < bd) { bd = d; best = s; } }); if (best != null) { seg = seg === best ? -1 : best; fx(seg >= 0 ? 'dog' : 'turn'); dock(); return; } if (Math.floor(w[0]) === ghost.x && Math.floor(w[1]) === ghost.y) { turnGhost(); return; } }
-    const c = cells.find(c => w[0] > c.x - 0.04 && w[0] < c.x + 1.04 && w[1] > c.y - 0.04 && w[1] < c.y + 1.04); if (!c) { if (!ghost || !cells.length) { const X = Math.floor(w[0]), Y = Math.floor(w[1]); if (S.grid[VD.key(X, Y)] === undefined && [0, 1, 2, 3].some(d => S.grid[VD.key(X + VD.DX[d], Y + VD.DY[d])] !== undefined)) { fx('bad'); toast('呢度擺唔啱，睇吓發光嘅格', "It won't fit there. Try a glowing square."); say('nofit', true); } } return; }
-    put(c, c.rs.includes(previewR) ? previewR : c.rs[0]);
+  // the dog or ring the finger is on: a ring you can see, then the whole picture of the chosen dog, then the nearest one within a fingertip
+  function dogHit(x, y, c) {
+    const z = c.z, R = Math.max(13, Math.min(26, z * 0.115)) + 4, A = opts.map(s => { const p = VG.spot(ghost.t, ghost.r, s), q = toS(ghost.x + p[0], ghost.y + p[1], c); return { s, q, d: Math.hypot(q[0] - x, q[1] - y) }; }).sort((a, b) => a.d - b.d), ring = A.find(a => a.s !== seg); if (ring && ring.d <= R) return ring.s;
+    const me = A.find(a => a.s === seg); if (me) { const k = T[ghost.t].segs[seg].k, h = Math.max(k === 'f' ? 0.36 : 0.35, 31 / z) * 1.06 * z; if (Math.abs(x - me.q[0]) < h * 0.48 && y > me.q[1] - h * 0.64 && y < me.q[1] + h * 0.4) return seg; }
+    return A.length && A[0].d < Math.max(30, Math.min(44, z * 0.2)) ? A[0].s : null;
+  }
+  let hurry = false, hintAt = 0, putAt = 0, putXY = [0, 0];
+  function tap(x, y, c) {
+    c = c || cam; if (S && S.over && !busy) { showLast = null; dirty = true; return; } const now = performance.now();
+    if (!myTurn()) { if (S && !S.over && !S.demo && S.cur >= 0 && !human(S.turn)) { hurry = true; if (now - hintAt > 2500) { hintAt = now; toast(`輪到${nameOf(S.turn)}行緊`, `${COL[S.turn].en || 'The computer'} is playing`); } } return; }
+    if (settling() || (ghost && now - putAt < 250 * FAST() && Math.hypot(x - putXY[0], y - putXY[1]) < 24)) return; // still gliding to the tile, or the second half of a double tap
+    const w = toW(x, y, c); if (ghost) { const on = Math.floor(w[0]) === ghost.x && Math.floor(w[1]) === ghost.y; let s = dogHit(x, y, c); if (s == null && on && opts.length) { if (seg >= 0) { toast('想轉方向，撳「轉磚」', 'To turn the tile, use the Turn button'); return; } let bd = 1e9; opts.forEach(o => { const p = VG.spot(ghost.t, ghost.r, o), q = toS(ghost.x + p[0], ghost.y + p[1], c), d = Math.hypot(q[0] - x, q[1] - y); if (d < bd) { bd = d; s = o; } }); } if (s != null) { seg = seg === s ? -1 : s; fx(seg >= 0 ? 'dog' : 'turn'); dock(); return; } if (on) { turnGhost(); return; } }
+    const pad = Math.max(0.04, 9 / c.z), far = q => Math.max(Math.abs(w[0] - q.x - 0.5), Math.abs(w[1] - q.y - 0.5)), q = cells.slice().sort((a, b) => far(a) - far(b))[0], hit = q && far(q) < 0.5 + pad && !(ghost && ghost.x === q.x && ghost.y === q.y) ? q : null; if (!hit) { if (!ghost || !cells.length) { const X = Math.floor(w[0]), Y = Math.floor(w[1]); if (S.grid[VD.key(X, Y)] === undefined && [0, 1, 2, 3].some(d => S.grid[VD.key(X + VD.DX[d], Y + VD.DY[d])] !== undefined)) { fx('bad'); toast('呢度擺唔啱，睇吓發光嘅格', "It won't fit there. Try a glowing square."); say('nofit', true); } } return; }
+    putAt = now; putXY = [x, y]; put(hit, hit.rs.includes(previewR) ? previewR : hit.rs[0]);
   }
   let previewR = 0;
-  function put(c, r) { const t = S.cur; ghost = { x: c.x, y: c.y, r, t, rs: c.rs, at: performance.now() }; seg = -1; previewR = r; drop(ghostTex); ghostTex = VA.tile(TEX, t, r, c.x, c.y, S.no + 1); ghostS = VD.fork(S); ghostS.no++; const ti = VD.put(ghostS, t, c.x, c.y, r, S.turn); opts = VD.spots(ghostS, ti, S.turn); fx('tile'); if (cam.z < 150 || !inRoom(c)) goal = near(c); dock(); if (!tips.dog) { tips.dog = 1; if (!prefs.seen2) { prefs.seen2 = 1; savePrefs(); say('first_dog'); } } }
+  function put(c, r) { const t = S.cur; ghost = { x: c.x, y: c.y, r, t, rs: c.rs, at: performance.now() }; seg = -1; previewR = r; drop(ghostTex); ghostTex = VA.tile(TEX, t, r, c.x, c.y, S.no + 1); ghostS = VD.fork(S); ghostS.no++; const ti = VD.put(ghostS, t, c.x, c.y, r, S.turn); opts = VD.spots(ghostS, ti, S.turn); fx('tile'); if (cam.z < (W < 560 ? 130 : 150) || !inRoom(c)) { goal = near(c); goal.fast = performance.now(); } dock(); if (!tips.dog) { tips.dog = 1; if (!prefs.seen2) { prefs.seen2 = 1; savePrefs(); say('first_dog'); } } }
   const inRoom = c => { const r = room(), a = toS(c.x, c.y), b = toS(c.x + 1, c.y + 1); return a[0] >= r.l && a[1] >= r.t && b[0] <= r.r && b[1] <= r.b; };
   const near = c => { const r = room(), z = Math.max(cam.z, W < 560 ? 165 : 190); return { z, x: c.x + 0.5 - ((r.l + r.r) / 2 - W / 2) / z, y: c.y + 0.5 - ((r.t + r.b) / 2 - H / 2) / z }; };
   function turnGhost() { if (!myTurn()) return; if (ghost) { if (ghost.rs.length < 2) { toast('呢格淨係得一個方向啱', 'Only one way fits here'); return; } const i = ghost.rs.indexOf(ghost.r); put({ x: ghost.x, y: ghost.y, rs: ghost.rs }, ghost.rs[(i + 1) % ghost.rs.length]); } else { const L = T[S.cur].rots; previewR = L[(L.indexOf(previewR) + 1) % L.length]; fx('turn'); dock(); } }
@@ -1154,14 +1191,18 @@ function gameRecord(S, gl) {
   let toastT = 0; function toast(a, b) { const t = $('#toast'); t.innerHTML = esc(a) + (b ? `<span class="en">${esc(b)}</span>` : ''); t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2300); }
 
   // ---------- a turn ----------
+  // if anything ever goes wrong in a turn, the game is set up again from its own moves and goes on
+  let quietFor = 0, healed = 0, lastHeal = ''; const beat = () => { quietFor = 0; }, safe = fn => async (...a) => { const my = token; beat(); try { await fn(...a); } catch (e) { console.warn(e); if (my === token) heal(); } };
+  function heal() { if (!S || S.demo) return; beat(); const k = S.no + ':' + S.over; if (lastHeal === k && healed % 4 === 3) { healed++; busy = false; return; } lastHeal = k; healed++; const old = S; token++; try { S = VD.unpack(JSON.parse(JSON.stringify(VD.pack(old)))); S.x = S.x || {}; } catch (e) { S = old; } reset(); try { if (S.over) { busy = false; dock(); paint(); results(); } else begin(); } catch (e) { console.warn(e); busy = false; } }
+  setInterval(() => { if (!S || S.demo || S.over && !busy || document.hidden || anyOpen()) { beat(); return; } if (busy || !myTurn() || !cells.length && !ghost) { if (++quietFor > 14) heal(); } else beat(); }, 1000);
   function begin() { // whoever's turn it is
     ghost = null; seg = -1; opts = []; showLast = null; cells = []; rated = null; const my = token; if (S.cur < 0) { finish(); return; }
-    previewR = 0; if (human(S.turn)) { const by = {}; VD.legal(S, S.cur).forEach(m => { const k = VD.key(m.x, m.y); (by[k] = by[k] || { x: m.x, y: m.y, rs: [] }).rs.push(m.r); }); cells = Object.values(by); busy = false; if (!cells.some(c => c.rs.includes(0))) previewR = cells[0].rs[0]; fit(); idle(); setTimeout(() => { if (my === token && !rated && !busy && S.cur >= 0) judge(); }, 260); if (!tips.place) { tips.place = 1; if (!prefs.seen1) { prefs.seen1 = 1; savePrefs(); say('first_place'); } } } else { busy = true; fit(); bot(my); }
+    previewR = 0; if (human(S.turn)) { const by = {}; VD.legal(S, S.cur).forEach(m => { const k = VD.key(m.x, m.y); (by[k] = by[k] || { x: m.x, y: m.y, rs: [] }).rs.push(m.r); }); cells = Object.values(by); busy = false; if (!cells.some(c => c.rs.includes(0))) previewR = cells[0].rs[0]; fit(false, true); idle(); setTimeout(() => { if (my === token && !rated && !busy && S.cur >= 0) judge(); }, 260); if (!tips.place) { tips.place = 1; if (!prefs.seen1) { prefs.seen1 = 1; savePrefs(); say('first_place'); } } } else { busy = true; fit(); bot(my); }
     paint(); dock();
   }
   const judge = () => { const no = S.no; if (!rated || rated.no !== no) rated = { no, L: VD.rate(S) }; return rated.L; };
-  async function bot(my) { const t0 = performance.now(); await voiceDone(4200); await wait(420); if (my !== token) return; while (document.querySelector('dialog[open]')) { await new Promise(r => setTimeout(r, 250)); if (my !== token) return; } const mv = S.players[S.turn].kind === 'easy' ? VD.ai(S, 'easy') : VD.rate(S)[0]; const r = $('#tile').getBoundingClientRect(), from = [r.left, r.top, r.width || 100]; await wait(Math.max(0, 250 - (performance.now() - t0))); if (my !== token) return; commit(mv, from); }
-  async function commit(mv, from) {
+  const bot = safe(async my => { hurry = false; const t0 = performance.now(); await voiceDone(3000); await wait(420); if (my !== token) return; while (document.querySelector('dialog[open]')) { await new Promise(r => setTimeout(r, 250)); if (my !== token) return; } const mv = S.players[S.turn].kind === 'easy' ? VD.ai(S, 'easy') : VD.rate(S)[0]; const r = $('#tile').getBoundingClientRect(), from = [r.left, r.top, r.width || 100]; await wait(Math.max(0, 250 - (performance.now() - t0))); if (my !== token) return; commit(mv, from); });
+  const commit = safe(async (mv, from) => {
     const my = token, p = S.turn, before = VD.fork(S), me = human(p); busy = true; cells = []; clearTimeout(idleT); let gap = 0;
     if (me) { const L = judge(), q = L.find(m => m.x === mv.x && m.y === mv.y && m.r === mv.r && m.seg === mv.seg); if (q) { gap = L[0].v - q.v; S.x.j = S.x.j || {}; S.x.j[S.no + 1] = [+L[0].v.toFixed(1), +q.v.toFixed(1), [L[0].x, L[0].y, L[0].r], L[0].seg]; } }
     $('#okBtn').disabled = true; const keepTex = ghostTex && ghost && from == null ? ghostTex : null; if (keepTex) ghostTex = null; const rec = VD.play(S, mv); lastTi = rec.ti; if (keepTex) tex[rec.ti + ':' + S.tiles[rec.ti].t + S.tiles[rec.ti].r] = keepTex; ghost = null; save();
@@ -1174,11 +1215,11 @@ function gameRecord(S, gl) {
     S.dogs.forEach(d => { if (d.back != null) d.on = false; }); S.score.forEach((v, i) => shown[i] = v); document.querySelectorAll('.chip').forEach(c => delete c.dataset.hold);
     if (rec.skipped.length) { toast(`有 ${rec.skipped.length} 塊磚邊度都擺唔落，換過塊`, 'A tile fits nowhere and is set aside'); say('discard'); }
     await wait(from ? 380 : 120); if (my === token) begin();
-  }
+  });
   const paintHand = () => document.querySelectorAll('.chip .d').forEach((d, i) => { const out = S.dogs.filter(q => q.p === i && q.on).length; d.innerHTML = Array.from({ length: VD.DOGS }, (_, k) => `<i class="${k < VD.DOGS - out ? '' : 'out'}"></i>`).join(''); });
   // light the finished thing up, count its tiles, show the sum, send the dogs home
   async function showScore(e, final) {
-    if (!e.dogs.length) return; const my = token, t0 = performance.now(), F = skip ? 0.05 : FAST(), color = e.win.length === 1 ? COL[e.win[0]].c : '#ffd23c', ink = e.win.length === 1 ? COL[e.win[0]].ink : '#a85b00', mid = L => { const a = L.reduce((s, i) => [s[0] + S.tiles[i].x + 0.5, s[1] + S.tiles[i].y + 0.5], [0, 0]); return [a[0] / L.length, a[1] / L.length]; };
+    if (!e.dogs.length) return; beat(); const my = token, t0 = performance.now(), F = skip ? 0.05 : FAST(), color = e.win.length === 1 ? COL[e.win[0]].c : '#ffd23c', ink = e.win.length === 1 ? COL[e.win[0]].ink : '#a85b00', mid = L => { const a = L.reduce((s, i) => [s[0] + S.tiles[i].x + 0.5, s[1] + S.tiles[i].y + 0.5], [0, 0]); return [a[0] / L.length, a[1] / L.length]; };
     if (e.k === 'f') fit(); else focus(e.tiles, 0.6, final); const list = e.k === 'f' ? e.vil : e.tiles, step = Math.min(110, 900 / Math.max(1, list.length)) * F, each = e.k === 'f' ? 3 : e.k === 'c' && e.fin ? 2 : 1, total = list.length * step + 1250 * F;
     glow.push({ g: e.g, color, at: t0, ms: total + 250 * F, also: e.k === 'f' ? e.vil : [] });
     if (e.k === 'm') { const t = S.tiles[e.tiles[0]]; let k = 0; for (let b = -1; b < 2; b++) for (let a = -1; a < 2; a++) if (S.grid[VD.key(t.x + a, t.y + b)] !== undefined) pops.push({ x: t.x + a + 0.5, y: t.y + b + 0.5, tx: '+1', color: ink, at: t0 + 90 * F * k++, ms: 760 * F }); }
@@ -1207,11 +1248,11 @@ function gameRecord(S, gl) {
   }
 
   // ---------- the end ----------
-  async function finish() {
+  const finish = safe(async () => {
     const my = token; busy = true; cells = []; lastTi = -1; dock(); fit(); S.score.forEach((v, i) => shown[i] = v); const on = S.dogs.map(d => d.on), ev = VD.final(S); save(); S.dogs.forEach((d, i) => d.on = on[i]); paint(); paintHand(); skip = false; say('end', true); await voiceDone(6000); await wait(500); if (my !== token) return; if (ev.length) { $('#skipBtn').hidden = false; $('#fitBtn').hidden = true; } let field = false;
     for (const e of ev) { if (my !== token) return; if (e.k === 'f' && !field && !skip) { field = true; say('end_field'); } await showScore(e, true); }
     if (my !== token) return; $('#skipBtn').hidden = true; $('#fitBtn').hidden = false; S.dogs.forEach(d => d.on = false); S.score.forEach((v, i) => shown[i] = v); paint(); paintHand(); fit(); await wait(600); if (my !== token) return; busy = false; fx('win'); const pl = VD.places(S), w = pl.map((v, i) => v === 1 ? i : -1).filter(i => i >= 0); say('over', skip); say(w.length > 1 ? 'win_tie' : typed(w[0]) ? named('win', w[0]) : 'win_' + COL[w[0]].id); results();
-  }
+  });
   $('#skipBtn').onclick = () => { skip = true; $('#skipBtn').hidden = true; };
   const MEDAL = ['🥇', '🥈', '🥉'], CK = { c: '#b0593b', r: '#b98a2c', m: '#c62f3b', f: '#3f8f46' };
   function lineChart(A) {
@@ -1238,9 +1279,9 @@ function gameRecord(S, gl) {
 
   // ---------- starting ----------
   function start(deck, first) {
-    unlock(); token++; hush(); skip = false; const ps = prefs.seats.map(s => ({ name: s.kind === 'human' ? (s.name || '').trim() : '', kind: s.kind })); S = VD.newGame(ps, { first: first != null ? first : Math.floor(Math.random() * ps.length), deck }); S.x = { j: {}, gl: GameLog.begin('walled-village') }; reset(); save(); say('start' + ps.length, true); begin();
+    unlock(); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); token++; hush(); skip = false; const ps = prefs.seats.map(s => ({ name: s.kind === 'human' ? (s.name || '').trim() : '', kind: s.kind })); S = VD.newGame(ps, { first: first != null ? first : Math.floor(Math.random() * ps.length), deck }); S.x = { j: {}, gl: GameLog.begin('walled-village') }; reset(); save(); say('start' + ps.length, true); begin();
   }
-  function reset() { for (const k in tex) { drop(tex[k]); delete tex[k]; } shown.length = 0; S.score.forEach(v => shown.push(v)); glow = []; pops = []; leaving = []; flying = null; ghost = null; lastTi = S.tiles.length - 1; quiet = 0; hmms = 0; told = {}; called = -1; tips = {}; rated = null; showLast = null; $('#skipBtn').hidden = true; $('#fitBtn').hidden = false; chips(); $('#dock').hidden = false; size(); backBtn(); fit(true); }
+  function reset() { VA.free(); goal = null; inertia = null; forget(); for (const k in tex) { drop(tex[k]); delete tex[k]; } shown.length = 0; S.score.forEach(v => shown.push(v)); glow = []; pops = []; leaving = []; flying = null; ghost = null; lastTi = S.tiles.length - 1; quiet = 0; hmms = 0; told = {}; called = -1; tips = {}; rated = null; showLast = null; $('#skipBtn').hidden = true; $('#fitBtn').hidden = false; chips(); $('#dock').hidden = false; size(); backBtn(); fit(true); }
   function resume() { const o = load(SAVE, null); if (!o) return false; try { const Z = VD.unpack(o); token++; S = Z; S.x = S.x || {}; } catch (e) { keep(SAVE, null); return false; } reset(); if (S.over) { busy = false; dock(); fit(true); paint(); results(); } else { say('resume', true); begin(); } return true; }
   function seatsUI() {
     const L = prefs.seats; $('#seats').innerHTML = L.map((s, i) => `<div class="seat" data-i="${i}"><canvas width="96" height="96"></canvas>${s.kind === 'human' ? `<input class="nm" maxlength="14" placeholder="${COL[i].zh}狗嘅名 Name" value="${esc(s.name || '')}" autocomplete="off" autocapitalize="words" spellcheck="false">` : `<div class="bot">🤖 ${COL[i].zh}狗 <span class="en">Computer</span></div>`}<div class="seg">${[['human', '真人'], ['easy', '簡單'], ['hard', '進階']].map(k => `<button data-k="${k[0]}" class="${s.kind === k[0] ? 'on' : ''}">${k[1]}</button>`).join('')}</div>${L.length > 2 ? '<button class="x" aria-label="Remove">✕</button>' : '<span></span>'}</div>`).join('');
@@ -1253,7 +1294,8 @@ function gameRecord(S, gl) {
   function setup() { token++; clearTimeout(idleT); seatsUI(); hero(); const o = load(SAVE, null); $('#resumeBtn').hidden = !(o && o.moves && o.moves.length); $('#setup').showModal(); $('#setup').scrollTop = 0; }
   $('#startBtn').onclick = () => { unlock(); if (!prefs.seen) { prefs.seen = true; savePrefs(); rules(() => { $('#setup').close(); start(); }); return; } $('#setup').close(); start(); }; $('#resumeBtn').onclick = () => { unlock(); $('#setup').close(); if (!resume()) setup(); }; $('#howBtn').onclick = $('#rulesBtn').onclick = () => { unlock(); rules(); };
   $('#setup').addEventListener('cancel', e => { if (!S || S.demo) e.preventDefault(); else setTimeout(() => { if (!S.over) begin(); }, 0); }); $('#newBtn').onclick = () => { unlock(); hush(); save(); setup(); };
-  $('#okBtn').onclick = () => { if (!myTurn() || !ghost) return; unlock(); commit({ x: ghost.x, y: ghost.y, r: ghost.r, seg }, null); }; $('#turnBtn').onclick = () => turnGhost();
+  function press(b, fn) { let id = null, xy, t = -1e9; b.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') return; id = e.pointerId; xy = [e.clientX, e.clientY]; try { b.setPointerCapture(id); } catch (x) {} }); b.addEventListener('pointercancel', () => { id = null; }); b.addEventListener('pointerup', e => { if (e.pointerId !== id) return; id = null; const r = b.getBoundingClientRect(), m = 18; if (b.disabled || e.clientX < r.left - m || e.clientX > r.right + m || e.clientY < r.top - m || e.clientY > r.bottom + m) return; t = performance.now(); fn(); }); b.onclick = () => { if (performance.now() - t < 450) { t = -1e9; return; } fn(); }; }
+  press($('#okBtn'), () => { if (!myTurn() || !ghost) return; unlock(); commit({ x: ghost.x, y: ghost.y, r: ghost.r, seg }, null); }); press($('#turnBtn'), turnGhost);
   let after = null; function rules(cb) {
     after = cb || null; const id = c => T.findIndex(t => t.id === c), pic = (t, r, ds) => c => { blitTile(c, 300, id(t), r, 3, 9, 2); const x = c.getContext('2d'), s = c.width; (ds || []).forEach(d => { const q = VG.spot(id(t), r, d[1]); x.drawImage(VA.dog(d[0], T[id(t)].segs[d[1]].k, 192), q[0] * s - s * 0.2, q[1] * s - s * 0.25, s * 0.4, s * 0.4); }); };
     const C = [[pic('J', 0), '1. 放磚', '', '抽一塊，駁落地圖。四邊都要啱：村駁村、路駁路、田駁田。', 'Draw a tile and join it on. Village to village, road to road, field to field.'], [pic('O', 0, [[0, 0]]), '2. 派狗', '', '可以派一隻狗，霸住嗰塊磚上面一樣嘢。駁住嗰度有狗，就唔放得。每人 7 隻。', 'You may send one of your 7 dogs to claim one thing on that tile, if no dog is on it yet.'], [pic('M', 0, [[1, 0]]), '圍村', '每塊 2 分', '圍牆封好即刻計，🏮 燈籠每個再加 2 分。完場都未封好，得返一半。', '2 a tile and 2 a lantern once walled in. Half if unfinished at the end.'], [pic('V', 0, [[2, 0]]), '村路', '每塊 1 分', '兩頭都有盡頭就計分。', '1 a tile once both ends are closed.'], [pic('B', 0, [[3, 1]]), '廟', '滿 9 分', '自己加四周 8 格，每格 1 分，鋪滿就收。', '1 for itself and each of the 8 places around it.'], [pic('E', 0, [[4, 1]]), '田', '每條村 3 分', '狗仔瞓到完場先返。塊田每掂到一條封好嘅村，3 分。', 'The dog sleeps until the end: 3 for every finished village the field touches.'], [pic('G', 1, [[0, 0]]), '爭地盤', '', '兩條村駁埋一齊，狗多嗰個攞晒；一樣多，就大家都攞足。計完分，狗仔返屋企。', 'If villages get joined, the bigger pack takes all. A tie gives everyone full points.']];
@@ -1263,7 +1305,12 @@ function gameRecord(S, gl) {
   $('#restBtn').onclick = () => { const c = VD.remaining(S); if (S.cur >= 0) c[S.cur]++; $('#restNote').textContent = `連手上呢塊，仲有 ${S.deck.length + 1} 塊。灰咗嘅已經出晒。`; $('#restGrid').innerHTML = T.map((t, i) => `<div class="${c[i] ? '' : 'no'}"><canvas width="160" height="160"></canvas>× ${c[i]}</div>`).join(''); document.querySelectorAll('#restGrid canvas').forEach((k, i) => blitTile(k, 160, i, 0, i, 20, 1)); $('#rest').showModal(); }; $('#restOk').onclick = () => $('#rest').close();
 
   GameNames.wire('#seats input.nm'); GameLog.toggle($('#glToggle'));
-  addEventListener('resize', () => { size(); if (S && !ghost) fit(true); }); size(); requestAnimationFrame(render); window.__vd = { get S() { return S; }, get cells() { return cells; }, get busy() { return busy; }, get ghost() { return ghost; }, get opts() { return opts; }, cam, toS, start, prefs, seatsUI, resume, dead, tapAt: tap, finish };
+  // turning the device, Safari's bars and the keyboard all change the room without always saying so: look again a few times
+  const typing = () => /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '');
+  function relook() { if (!typing() && (window.scrollX || window.scrollY)) window.scrollTo(0, 0); const r = cv.getBoundingClientRect(); if (Math.round(r.width) === W && Math.round(r.height) === H && cv.width === Math.round(W * Math.min(2, window.devicePixelRatio || 1))) return; size(); if (!S || pts.size) return; if (ghost) { goal = null; Object.assign(cam, near(ghost)); } else fit(true); }
+  const relooks = () => { relook(); [60, 250, 600, 1200].forEach(t => setTimeout(relook, t)); };
+  ['resize', 'orientationchange', 'pageshow', 'focusout'].forEach(k => addEventListener(k, relooks)); document.addEventListener('visibilitychange', relooks); if (window.visualViewport) visualViewport.addEventListener('resize', relook); if (window.ResizeObserver) new ResizeObserver(relook).observe(cv); document.querySelectorAll('dialog').forEach(d => d.addEventListener('close', relooks));
+  size(); requestAnimationFrame(render); window.__vd = { get S() { return S; }, get cells() { return settling() ? [] : cells; }, get busy() { return busy; }, get ghost() { return ghost; }, get opts() { return ghost && !settling() ? opts : []; }, get seg() { return seg; }, get healed() { return healed; }, cam, toS, start, prefs, seatsUI, resume, dead, tapAt: tap, finish };
   setup(); if ('serviceWorker' in navigator && location.protocol === 'https:' && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
 

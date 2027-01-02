@@ -1,5 +1,5 @@
 // 圍村拼拼樂 service worker: opens with no internet; page fetched fresh when online, voice clips cached once.
-const CACHE = 'walled-village-1260f497';
+const CACHE = 'walled-village-b2906223';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('walled-village-') && k !== CACHE && k !== 'walled-village-voice').map(k => caches.delete(k)))).then(() => self.clients.claim())); });
